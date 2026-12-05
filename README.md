@@ -24,6 +24,7 @@ Listed in the order I built them.
 | 9 | Streamlit App | Web app around project #8 | PyTorch + Streamlit | Live demo above | `student_app.py` |
 | 10 | Neural Network from Scratch | Whether an online order gets returned, from price, delivery days, rating and first-time buyer | NumPy only, with hand-written backpropagation | 86.9% accuracy | `numpy_hidden_layer.py` |
 | 11 | Tool Demand Forecaster | Monthly cordless drill sales, with festive peaks, monsoon dip and sale events that move between months | Random Forest on lag features; final version predicts the change from last year | MAE 53 drills/month (baseline 170) | `tool_forecast.py` |
+| 12 | Spam Detector + Evaluation | Whether an email is spam, from links, "!!!", known sender and the word "FREE" | Random Forest, evaluated with confusion matrix, precision/recall and ROC-AUC | AUC 0.88; recall 43% → 80% by lowering the threshold from 0.5 to 0.3 | `spam_detector.py` |
 
 ## Project 11 in more detail: Tool Demand Forecaster
 
@@ -39,6 +40,18 @@ Test year: 2025. MAE = average miss in drills per month (lower is better).
 
 Note: all versions were compared on the same test year, so 53 is slightly optimistic. Next time I'll use a separate validation set to choose between versions.
 
+## Project 12 in more detail: Spam Detector
+
+Accuracy was 84%, but a lazy model that never flags spam already gets 77%. The confusion matrix showed the real weakness: the model missed more spam than it caught. Lowering the threshold traded a few false alarms for much higher recall:
+
+| Threshold | Recall | Precision | Spam missed | False alarms |
+|---|---|---|---|---|
+| 0.5 | 43% | 75% | 39 | 10 |
+| 0.3 | 80% | 58% | 14 | 40 |
+| 0.2 | 91% | 44% | 6 | 79 |
+
+![ROC curve](spam_roc_curve.png)
+
 ## What I learned along the way
 
 - Splitting data into train, validation and test sets
@@ -51,6 +64,7 @@ Note: all versions were compared on the same test year, so 53 is slightly optimi
 - Catching data leakage: a test set that overlapped training made my error look like 63 instead of the real 134
 - Tree models can't predict above values they saw in training; predicting the change instead of the raw value fixes this
 - With small data, a few meaningful features can beat many features
+- Accuracy can hide a weak model; the confusion matrix, precision, recall and ROC-AUC show which mistakes it makes, and the threshold controls the trade-off
 
 ## About the data
 
