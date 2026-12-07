@@ -42,10 +42,10 @@ m = len(X_train)
 
 for epoch in range(2000):
     # ---------- FORWARD ➡️ ----------
-    z1 = X_train @ W1 + b1
-    h = relu(z1)
-    z2 = h @ W2 + b2
-    p = sigmoid(z2)
+    z1 = X_train @ W1 + b1         # 1. each staff member's raw score (inputs × weights + bias   
+    h = relu(z1)                   # 2. ReLU: negative scores become 0 → this is h
+    z2 = h @ W2 + b2               # 3. the manager listens to h and makes his own raw score
+    p = sigmoid(z2)                # 4. sigmoid turns it into a probability between 0 and 1
 
     loss = -np.mean(y_train * np.log(p + 1e-9) + (1 - y_train) * np.log(1 - p + 1e-9))
 
